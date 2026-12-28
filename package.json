@@ -1,0 +1,13 @@
+{
+  "name": "socket-bible-trivia",
+  "version": "3.0.0",
+  "description": "Multiplayer real-time Bible trivia game using Node.js and Socket.IO",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  }
+}

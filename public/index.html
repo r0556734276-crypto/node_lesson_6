@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>חידון טריוויה תנ"ך בזמן אמת</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>חידון טריוויה תנ"ך</h1>
+      <div class="meta-bar">
+        <span>כינוי: <strong id="my-nickname">טרם נכנסת</strong></span>
+        <span>תשובות נכונות שלי: <strong id="my-score">0</strong></span>
+      </div>
+    </header>
+
+    <!-- כניסה עם כינוי -->
+    <section id="join-screen" class="card">
+      <h2>כניסה לחידון</h2>
+      <p class="subtitle">בחר כינוי שיוצג לשאר המשתתפים.</p>
+      <div class="controls">
+        <input type="text" id="nickname-input" maxlength="24" placeholder="הכנס כינוי..." />
+        <button id="join-btn">כניסה</button>
+      </div>
+    </section>
+
+    <!-- חדר המתנה (ללא בחירת קטגוריות/חדרים) -->
+    <section id="lobby-screen" class="card hidden">
+      <h2>חדר המתנה — חידון תנ"ך</h2>
+      <p class="subtitle">
+        מאגר של <strong id="bank-size">24</strong> שאלות תנ"ך ללא חזרות. כל אחד יכול להתחיל את המשחק לכולם.
+      </p>
+
+      <button id="start-btn" class="primary-btn">התחל חידון תנ"ך</button>
+
+      <div class="players-box">
+        <h3>משתתפים בחדר:</h3>
+        <ul id="players-list"></ul>
+      </div>
+    </section>
+
+    <!-- משחק פעיל -->
+    <section id="game-screen" class="card hidden">
+      <div class="top-info">
+        <span>שאלה <strong id="question-counter">0 / 0</strong></span>
+        <span>זמן: <strong id="timer">--</strong> שניות</span>
+      </div>
+
+      <h2 id="question-text">ממתין לשאלה...</h2>
+      <ol id="answers-list" class="answers-list"></ol>
+
+      <div class="input-section">
+        <label for="answer-input">הכנס מספר תשובה (1-4) או לחץ על תשובה:</label>
+        <div class="controls">
+          <input type="number" id="answer-input" min="1" max="4" placeholder="1 - 4" />
+          <button id="submit-btn">שלח תשובה</button>
+        </div>
+      </div>
+
+      <div id="status-box" class="status-box hidden"></div>
+    </section>
+
+    <!-- סיום חידון — רק מי ניצח -->
+    <section id="finish-screen" class="card hidden">
+      <h2>החידון הסתיים!</h2>
+      <p id="finish-info" class="subtitle"></p>
+
+      <div id="winner-box" class="winner-box"></div>
+
+      <div class="players-box">
+        <h3>סיכום תשובות נכונות:</h3>
+        <ul id="summary-list"></ul>
+      </div>
+
+      <button id="restart-btn" class="primary-btn">התחל חידון תנ"ך חדש</button>
+    </section>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
